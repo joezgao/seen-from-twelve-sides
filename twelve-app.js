@@ -267,7 +267,11 @@ function play() {
   const tick = () => { const k = +slider.value + 1; if (k > last) { stopPlay(); return; } goTo(k, reduced ? 0 : 520); playing = setTimeout(tick, reduced ? 700 : 640); };
   playing = setTimeout(tick, 350);
 }
-$('play').addEventListener('click', () => (playing ? stopPlay() : play()));
+// The first visit starts training on its own at 0.9 s and flips this button to Pause. A visitor who saw the play
+// icon and clicks just after would stop the very run they asked for, so a click in the 1.5 s after the automatic
+// start keeps it running. Later clicks pause as usual.
+let autoPlayAt = -1e9;
+$('play').addEventListener('click', () => { if (playing && performance.now() - autoPlayAt < 1500) return; playing ? stopPlay() : play(); });
 
 // ------------------------------------------------------------ toggles
 const camsBtn = $('camsBtn'); let camsOn = false;
@@ -429,7 +433,7 @@ window.addEventListener('resize', resize);
 resize();
 
 // first visit: show the cloud, then let it train once (unless reduced motion asks for stillness)
-if (reduced) { goTo(last, 0); } else { goTo(0, 0); setTimeout(() => { if (!userTouched && !playing && +slider.value === 0) play(); }, 900); }
+if (reduced) { goTo(last, 0); } else { goTo(0, 0); setTimeout(() => { if (!userTouched && !playing && +slider.value === 0) { play(); autoPlayAt = performance.now(); } }, 900); }
 // the readout and the web fonts change the dock's and header's height: measure the free band again once they are in
 requestAnimationFrame(resize);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
