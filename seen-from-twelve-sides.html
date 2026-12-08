@@ -173,7 +173,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 }
 @media (max-width:720px){
   .photos{margin:10px 0 0}
-  .photos .grid{grid-template-columns:repeat(12,1fr);gap:3px}
+  .photos .grid{grid-template-columns:repeat(6,minmax(0,40px));gap:3px}   /* two rows of 6 at the desktop's 40 px: one row of 12 shrank them to ~26 px, too small to read as the stone */
   .ph{width:auto;height:auto;aspect-ratio:1}
   .ph.kept{display:none}
   .photos figcaption{max-width:none;font-size:11.5px;margin-top:6px}
