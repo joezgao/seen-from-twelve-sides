@@ -23,6 +23,12 @@
 <style>
 @view-transition{navigation:auto}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* arriving from another page: fade through the dark instead of cross-fading two pages' text over a half-drawn scene */
+::view-transition{background:var(--bg,#000)}
+::view-transition-old(root){animation:.18s cubic-bezier(.23,1,.32,1) both jg-vt-out}
+::view-transition-new(root){animation:.3s cubic-bezier(.23,1,.32,1) .18s both jg-vt-in}
+@keyframes jg-vt-out{to{opacity:0}}
+@keyframes jg-vt-in{from{opacity:0}}
 @font-face{font-family:"Inter fallback";src:local("Arial"),local("ArialMT");size-adjust:106.8%;ascent-override:90.4%;descent-override:22.5%;line-gap-override:0%}
 :root{
   color-scheme:dark;
